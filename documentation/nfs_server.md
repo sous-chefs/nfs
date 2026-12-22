@@ -43,3 +43,5 @@ nfs_server 'nfsv4' do
   nfs_v4 'yes'
 end
 ```
+
+In `nfs.conf`, explicit `nfs_v3` and `nfs_v4` settings go in the `[nfsd]` section. Unset values preserve system defaults. The template writes `vers2` only on Ubuntu 22.04 because Ubuntu 24.04 dropped this option.
