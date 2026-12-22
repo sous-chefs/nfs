@@ -18,6 +18,15 @@ port=<%= @mountd_port %>
 
 [nfsd]
 threads=<%= @threads %>
+<% if @nfs_v2 && node['platform'] == 'ubuntu' && node['platform_version'].to_f < 24.04 -%>
+vers2=<%= @nfs_v2 %>
+<% end -%>
+<% if @nfs_v3 -%>
+vers3=<%= @nfs_v3 %>
+<% end -%>
+<% if @nfs_v4 -%>
+vers4=<%= @nfs_v4 %>
+<% end -%>
 
 [statd]
 port=<%= @statd_port %>

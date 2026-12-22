@@ -14,6 +14,7 @@ describe 'nfs_server' do
       end
     end
 
+    it { is_expected.not_to render_file('/etc/nfs.conf').with_content(/^vers[234]=/) }
     it { is_expected.to install_package('nfs-common') }
     it { is_expected.to install_package('rpcbind') }
     it { is_expected.to install_package('nfs-kernel-server') }
@@ -26,6 +27,26 @@ describe 'nfs_server' do
       is_expected.to render_file('/etc/nfs.conf')
         .with_content(/\[nfsd\]\nthreads=8/)
         .with_content(/\[mountd\]\nport=32767/)
+    end
+  end
+
+  %w(22.04 24.04).each do |version|
+    context "with protocol options on Ubuntu #{version}" do
+      platform 'ubuntu', version
+
+      recipe do
+        nfs_server 'default' do
+          manage_lockd false
+          nfs_v2 'no'
+          nfs_v3 'no'
+          nfs_v4 'yes'
+        end
+      end
+
+      it 'writes supported options in the nfsd section' do
+        v2 = version == '22.04' ? "vers2=no\n" : ''
+        expect(chef_run).to render_file('/etc/nfs.conf').with_content("[nfsd]\nthreads=8\n#{v2}vers3=no\nvers4=yes\n")
+      end
     end
   end
 
