@@ -4,11 +4,11 @@ Manages entries in `/etc/exports` and reloads the export table.
 
 ## Actions
 
-| Action    | Description                              |
-| --------- | ---------------------------------------- |
-| `:create` | Adds or updates an export line (default) |
+| Action            | Description                                       |
+| ----------------- | ------------------------------------------------- |
+| `:create`         | Adds or updates an export line (default)          |
 | `:delete_network` | Removes only the exact clients named in `network` |
-| `:delete` | Removes export lines for the directory   |
+| `:delete`         | Removes export lines for the directory            |
 
 ## Properties
 
