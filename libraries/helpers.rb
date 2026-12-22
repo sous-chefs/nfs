@@ -5,6 +5,29 @@ require 'etc'
 module Nfs
   module Cookbook
     module Helpers
+      # Restrict edits to the single-line client(options) format we generate.
+      def without_export_clients(content, directory, clients)
+        content.lines.map do |line|
+          body, marker, comment = line.partition('#')
+          path, *entries = body.split
+          next line unless path == directory
+
+          unless entries.all? { |entry| entry.match?(/\A[^()\s]+\([^()\s]*\)\z/) }
+            raise Chef::Exceptions::ValidationFailed, "Unsupported export format for #{directory}"
+          end
+
+          removed = entries.reject! { |entry| clients.include?(entry.partition('(').first) }
+          next line unless removed
+
+          next marker + comment if entries.empty?
+
+          result = [path, *entries].join(' ')
+          next "#{result} ##{comment}" unless marker.empty?
+
+          line.end_with?("\n") ? "#{result}\n" : result
+        end.join
+      end
+
       def nfs_packages
         return %w(nfs-common rpcbind) if platform_family?('debian')
         return %w(nfs-client nfs-kernel-server rpcbind) if platform_family?('suse')

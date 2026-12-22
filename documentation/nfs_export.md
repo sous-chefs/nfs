@@ -7,6 +7,7 @@ Manages entries in `/etc/exports` and reloads the export table.
 | Action    | Description                              |
 | --------- | ---------------------------------------- |
 | `:create` | Adds or updates an export line (default) |
+| `:delete_network` | Removes only the exact clients named in `network` |
 | `:delete` | Removes export lines for the directory   |
 
 ## Properties
@@ -50,3 +51,17 @@ Use `unique true` to replace an existing directory entry when options change.
 Pass all clients for that directory together in `network`. The default append
 mode permits separate entries for the same directory. A wildcard client is
 written as `network '*'` and matches every host.
+
+### Remove one client
+
+`delete_network` matches literal client names or CIDRs on single-line
+`client(options)` exports. A wildcard matches only the literal `*` entry.
+The final client removal drops the directory line. Missing clients are a
+no-op. The original `delete` action still removes all entries for a directory.
+
+```ruby
+nfs_export '/exports' do
+  network '10.0.0.0/8'
+  action :delete_network
+end
+```

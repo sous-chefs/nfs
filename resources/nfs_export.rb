@@ -56,6 +56,28 @@ action :create do
   end
 end
 
+action :delete_network do
+  path = new_resource.exports_file
+  if ::File.file?(path)
+    path = ::File.realpath(path)
+    original = ::File.read(path)
+    updated = without_export_clients(original, new_resource.directory, Array(new_resource.network))
+    if updated != original
+      execute 'exportfs' do
+        command 'exportfs -ar'
+        default_env true
+        action :nothing
+        not_if { docker? }
+      end
+
+      file path do
+        content updated
+        notifies :run, 'execute[exportfs]', :immediately
+      end
+    end
+  end
+end
+
 action :delete do
   execute 'exportfs' do
     command 'exportfs -ar'
