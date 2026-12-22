@@ -77,7 +77,11 @@ module Nfs
 
       def nfs_export_line(directory:, network:, writeable:, sync:, options:, anonuser:, anongroup:, fsid:)
         export_options = nfs_export_options(writeable: writeable, sync: sync, options: options, anonuser: anonuser, anongroup: anongroup, fsid: fsid)
-        networks = network.is_a?(Array) ? network : [network]
+        networks = Array(network).uniq
+        if networks.empty? || networks.any? { |client| !client.is_a?(String) || client.empty? || client.match?(/\s/) }
+          raise Chef::Exceptions::ValidationFailed, 'network must contain clients without blank entries or whitespace'
+        end
+
         host_permissions = networks.map { |net| "#{net}(#{export_options})" }
 
         "#{directory} #{host_permissions.join(' ')}"
@@ -91,7 +95,7 @@ module Nfs
             break
           end
         end
-        uid
+        uid || raise(Chef::Exceptions::ValidationFailed, "Unknown NFS anonymous user #{username}")
       end
 
       def find_gid(groupname)
@@ -102,7 +106,7 @@ module Nfs
             break
           end
         end
-        gid
+        gid || raise(Chef::Exceptions::ValidationFailed, "Unknown NFS anonymous group #{groupname}")
       end
 
       private

@@ -24,6 +24,10 @@ Manages entries in `/etc/exports` and reloads the export table.
 | `fsid`         | String        | `root`            | Fedora-only fsid option                            |
 | `exports_file` | String        | `/etc/exports`    | Exports file to manage                             |
 
+Supply at least one client. Blank entries and whitespace in client names are rejected and duplicate clients
+are rendered once, in their original order. Create anonymous users and groups
+before the export. Unknown names stop convergence before the file changes.
+
 ## Examples
 
 ```ruby
