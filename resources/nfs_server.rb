@@ -60,7 +60,7 @@ action :create do
   %w(fs.nfs.nlm_tcpport fs.nfs.nlm_udpport).each do |key|
     sysctl key do
       value new_resource.lockd_port
-      not_if { docker? }
+      not_if { docker? || !new_resource.manage_lockd }
     end
   end
 
@@ -121,7 +121,7 @@ action :delete do
   %w(fs.nfs.nlm_tcpport fs.nfs.nlm_udpport).each do |key|
     sysctl key do
       action :remove
-      not_if { docker? }
+      not_if { docker? || !new_resource.manage_lockd }
     end
   end
 
