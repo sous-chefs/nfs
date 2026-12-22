@@ -41,3 +41,12 @@ nfs_export '/exports' do
   unique true
 end
 ```
+
+Configure `nfs_server` before declaring exports so the server package provides
+`exportfs` when the first change reloads the export table. For an existing
+server managed elsewhere, install its NFS utilities first.
+
+Use `unique true` to replace an existing directory entry when options change.
+Pass all clients for that directory together in `network`. The default append
+mode permits separate entries for the same directory. A wildcard client is
+written as `network '*'` and matches every host.
