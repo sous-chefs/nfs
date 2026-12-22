@@ -15,6 +15,12 @@ describe 'nfs_server' do
     end
 
     it { is_expected.not_to render_file('/etc/nfs.conf').with_content(/^vers[234]=/) }
+    it 'leaves both lockd sysctls alone when management is disabled' do
+      %w(fs.nfs.nlm_tcpport fs.nfs.nlm_udpport).each do |key|
+        expect(chef_run).not_to apply_sysctl(key)
+      end
+    end
+
     it { is_expected.to install_package('nfs-common') }
     it { is_expected.to install_package('rpcbind') }
     it { is_expected.to install_package('nfs-kernel-server') }
@@ -88,6 +94,12 @@ describe 'nfs_server' do
       nfs_server 'default' do
         manage_lockd false
         action :delete
+      end
+    end
+
+    it 'leaves both lockd sysctls alone when management is disabled' do
+      %w(fs.nfs.nlm_tcpport fs.nfs.nlm_udpport).each do |key|
+        expect(chef_run).not_to remove_sysctl(key)
       end
     end
 
