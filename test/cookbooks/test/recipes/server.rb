@@ -49,3 +49,19 @@ nfs_export 'replace wildcard export' do
   unique true
   notifies :create, 'file[/tmp/export-updated]', :immediately
 end
+
+file '/tmp/client-exports' do
+  content "/tmp/share1 client(ro) other(rw)\n"
+  action :create_if_missing
+end
+
+link '/tmp/client-exports-link' do
+  to '/tmp/client-exports'
+end
+
+nfs_export 'remove one client' do
+  directory '/tmp/share1'
+  network 'client'
+  exports_file '/tmp/client-exports-link'
+  action :delete_network
+end

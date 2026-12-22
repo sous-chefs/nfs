@@ -56,3 +56,15 @@ control 'nfs-server-04' do
     it { should exist }
   end
 end
+
+control 'nfs-server-05' do
+  title 'Only the selected export client is removed'
+
+  describe file('/tmp/client-exports-link') do
+    it { should be_symlink }
+  end
+
+  describe file('/tmp/client-exports') do
+    its('content') { should eq "/tmp/share1 other(rw)\n" }
+  end
+end
