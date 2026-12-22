@@ -31,3 +31,21 @@ nfs_export '/tmp/share3' do
   anonuser 'user3'
   anongroup 'user3'
 end
+
+# Exercise replacement without exposing a wildcard export on the server.
+file '/tmp/test-exports' do
+  content "/tmp/share1 *(rw,sync,root_squash)\n"
+  action :create_if_missing
+end
+
+file '/tmp/export-updated' do
+  action :nothing
+end
+
+nfs_export 'replace wildcard export' do
+  directory '/tmp/share1'
+  network '*'
+  exports_file '/tmp/test-exports'
+  unique true
+  notifies :create, 'file[/tmp/export-updated]', :immediately
+end
