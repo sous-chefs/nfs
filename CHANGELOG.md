@@ -2,6 +2,20 @@
 
 This file is used to list changes made in each version of the nfs cookbook.
 
+## [6.1.0](https://github.com/sous-chefs/nfs/compare/v6.0.0...v6.1.0) (2026-12-22)
+
+
+### Features
+
+* remove selected clients from NFS exports ([#185](https://github.com/sous-chefs/nfs/issues/185)) ([b1c8abf](https://github.com/sous-chefs/nfs/commit/b1c8abf8cc92a26e7f7f0eb39c799bcd80543d88))
+
+
+### Bug Fixes
+
+* honour manage_lockd for server sysctl changes ([#183](https://github.com/sous-chefs/nfs/issues/183)) ([33f20d2](https://github.com/sous-chefs/nfs/commit/33f20d21b414832512b00cf90625212b3ccb974b))
+* honour protocol settings in nfs.conf ([#180](https://github.com/sous-chefs/nfs/issues/180)) ([19f2f6b](https://github.com/sous-chefs/nfs/commit/19f2f6bc22d4963a12bcc7b3b32f1e1f869fe584))
+* validate NFS export clients and anonymous identities ([#184](https://github.com/sous-chefs/nfs/issues/184)) ([f2e0c48](https://github.com/sous-chefs/nfs/commit/f2e0c48c28c7d26bd04f3919bd2b59a89bd40df1))
+
 ## [6.0.0](https://github.com/sous-chefs/nfs/compare/v5.1.7...v6.0.0) (2026-05-01)
 
 
